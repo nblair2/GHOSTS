@@ -170,7 +170,8 @@ public class EmailReplyManager
         try
         {
             reply.Display(false);
-            var inspector = new Redemption.SafeInspector { Item = reply.GetInspector };
+            var inspector = RedemptionLoader.new_SafeInspector();
+            inspector.Item = reply.GetInspector;
             dynamic editor = inspector.WordEditor;
             // Word paragraphs are \r; the footer file uses \n line endings.
             var footer = EmailConfiguration.GetFooter(from, Guid.NewGuid()).Replace("\r\n", "\r").Replace("\n", "\r");
